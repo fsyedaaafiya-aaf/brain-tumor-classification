@@ -1,85 +1,60 @@
 # Robust and Explainable Brain Tumor Classification
 
-An academic deep learning research project investigating MRI-based brain tumor classification, cross-plane generalization, and prediction reliability.
+University team research project investigating four-class brain MRI classification, cross-plane generalization and prediction reliability using the BRISC 2025 dataset.
 
-## Project Overview
+## Overview
 
-This project evaluates convolutional neural networks for classifying brain MRI images into four categories:
+The study distinguishes glioma, meningioma, pituitary tumor and no tumor. It compares custom residual CNNs with transfer learning, investigates performance on unseen MRI orientations, and evaluates preprocessing and prediction reliability. Dataset auditing retained 5,857 images.
 
-- Glioma
-- Meningioma
-- Pituitary tumor
-- No tumor
-
-The study focuses on classification accuracy, model robustness, explainability, and performance under distribution shifts.
-
-## Technologies Used
-
-- Python
-- TensorFlow / Keras
-- ResNet50
-- EfficientNetV2B0
-- Custom Convolutional Neural Networks
-- NumPy
-- Matplotlib
-- Grad-CAM
-
-## Dataset
-
-BRISC 2025 Brain Tumor MRI Dataset
-
-- 5,857 MRI images retained after duplicate auditing
-- Four classification categories
-- Axial, coronal, and sagittal imaging planes
-- Leakage-aware dataset preparation
-
-## Methodology
-
-1. Dataset preparation and duplicate auditing
-2. Image preprocessing and normalization
-3. CNN architecture development and evaluation
-4. Transfer learning
-5. Leave-one-plane-out generalization experiments
-6. Grad-CAM explainability analysis
-7. Metadata-based prediction reliability analysis
-
-## Experimental Results
+## Reported results
 
 | Experiment | Accuracy |
 |---|---:|
-| Custom CNN V4 - Official Test Set | 91.76% |
-| ResNet50 - Official Test Set | 91.06% |
-| ResNet50 - Unseen Sagittal Images | 82.15% |
-| ResNet50 - Unseen Coronal Images | 83.72% |
-| ResNet50 - Unseen Axial Images | 56.17% |
-| Unseen Axial - Foreground Normalization | 63.73% |
+| Custom CNN V4, official test | 91.76% |
+| ResNet50, official test | 91.06% |
+| ResNet50, unseen sagittal | 82.15% |
+| ResNet50, unseen coronal | 83.72% |
+| ResNet50, unseen axial | 56.17% |
+| Unseen axial, foreground normalization | 63.73% |
 
-These results demonstrate the importance of evaluating model reliability beyond overall classification accuracy.
+The team research also investigated Grad-CAM and metadata-assisted prediction selection. The latter improved accepted-prediction accuracy from 96.86% to 99.00% at 70.45% coverage. These are reported research results, not a new independent evaluation. The supplied V4 CSV exports are summarized separately in `results/`; they may represent different experiment runs from the final paper.
 
-## Key Findings
+## Notebooks
 
-- High overall accuracy does not necessarily indicate strong generalization.
-- MRI orientation significantly affects classification performance.
-- Foreground intensity normalization improved unseen axial classification.
-- Metadata-assisted prediction selection improved accepted-prediction accuracy from 96.86% to 99.00% at the same 70.45% coverage.
+| Notebook | Purpose |
+|---|---|
+| `custom_residual_cnn_v4.ipynb` | Multi-scale residual CNN with group normalization |
+| `resnet50_fold_a.ipynb` | Cross-plane transfer learning |
+| `resnet50_fold_c_robustness.ipynb` | Cross-plane robustness experiments |
+| `cnn_v4_clahe.ipynb` | CLAHE contrast experiment |
+| `cnn_v4_histogram_equalization.ipynb` | Histogram equalization experiment |
 
-## Project Contributions
+## Setup
 
-My contributions included cross-plane model evaluation, performance analysis, and investigation of model generalization using ResNet50.
+The original notebooks target Google Colab with Google Drive and a GPU runtime. Open a notebook in Colab, select a GPU runtime, and install missing dependencies using `requirements.txt` (versions are not pinned because the complete original environment was not supplied). Mount your own Drive. The default project directory is `/content/drive/MyDrive/BRISC_Project`; change it in the setup cell or set `BRISC_PROJECT_DIR`.
 
-The overall research and experimental results were developed collaboratively as part of a university team project.
+Place the original BRISC archive and audited manifests in that directory:
 
-## Academic Information
+```text
+BRISC_Project/
+  archive.zip
+  train_split.csv
+  val_split.csv
+  test_audited.csv
+```
 
-- Abu Dhabi University
-- College of Engineering
-- Deep Learning - AIRE410
-- 2026
+Obtain the dataset from its original provider and respect its usage terms. The audited manifests were not supplied for this repository; they are required to reproduce the original split. Some later evaluation cells require previously trained models or prediction files. Review notebook paths before execution. The notebooks have not been rerun as part of packaging.
 
-## Project Status
+## Repository contents
 
-Academic research completed. Repository documentation and implementation files are being organized.
+- `notebooks/`: original experiment code, with saved outputs removed and project path made configurable.
+- `results/`: supplied V4 training log and aggregate prediction summaries.
+- `models/`: checkpoint handling notes; weights are not included.
 
-## Disclaimer
+## Contributions
 
-This project is intended for academic and research purposes only. It is not a clinically validated diagnostic system.
+Syeda Aafiya Fathima — team contributor. This repository documents collaborative academic research completed at Abu Dhabi University (AIRE410, 2026). Individual ownership of specific experiments should be confirmed with the team before public release.
+
+## Limitations
+
+Academic research only; not a clinically validated diagnostic system. The raw dataset, audited manifests, full paper, literature review and model checkpoints are not distributed here. Obtain co-author permission before public release of collaborative code and results.
