@@ -1,2 +1,2 @@
 # brain-tumor-classification
-Deep learning-based brain tumor classification from MRI images using convolutional neural networks, with cross-plane generalization and model performance evaluation.
+Robust and explainable brain tumor classification using deep learning, cross-plane generalization and metadata-based reliability analysis on MRI images.
